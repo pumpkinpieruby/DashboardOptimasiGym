@@ -1,7 +1,8 @@
 <?php
+// Tambahkan ke routes/web.php yang sudah ada
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DashboardController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+Route::post('/dashboard/run-optimization', [DashboardController::class, 'runOptimization'])->name('dashboard.run-optimization');
+Route::get('/dashboard/schedule.json', [DashboardController::class, 'scheduleJson'])->name('dashboard.schedule-json');
